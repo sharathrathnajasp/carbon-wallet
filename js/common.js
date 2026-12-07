@@ -89,7 +89,8 @@
     // On your Mac (localhost) the local server is used.
     // PRODUCTION_API_URL stays empty until the backend is deployed (Phase 6).
     const LOCAL_API_URL = "http://127.0.0.1:5001/api";
-    const PRODUCTION_API_URL = "https://carbon-wallet-production.up.railway.app/api";    const API_TIMEOUT_MS = 30000;
+    const PRODUCTION_API_URL = "https://carbon-wallet-api-gce7.onrender.com/api";
+    const API_TIMEOUT_MS = 30000;
 
     const TOKEN_KEY = "carbonWallet.token";
     const USER_KEY = "carbonWallet.user";

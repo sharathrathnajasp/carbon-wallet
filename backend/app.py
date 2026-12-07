@@ -74,6 +74,7 @@ CORS(app, origins=[
     r"http://localhost:\d+",
     r"http://127\.0\.0\.1:\d+",
     "https://carbonwallet-srsp.netlify.app",
+    "https://carbonwalletsrsp.netlify.app",
 ])
 
 
