@@ -592,6 +592,30 @@ def method_not_allowed(error):
 def server_error(error):
     return json_error("Sorry, something went wrong on our side.", 500)
 
+# TEMPORARY DIAGNOSTIC - delete after the Gemini location problem is solved
+@app.route("/api/where-am-i")
+def where_am_i():
+    import requests
+
+    result = {}
+
+    for name, url in (("ipv4_only", "https://api.ipify.org"),
+                      ("default_route", "https://api64.ipify.org")):
+        try:
+            result[name] = requests.get(url, timeout=8).text.strip()
+        except Exception as error:
+            result[name] = "failed: " + type(error).__name__
+
+    try:
+        info = requests.get("https://ipinfo.io/json", timeout=8).json()
+        result["country"] = info.get("country")
+        result["region"] = info.get("region")
+        result["city"] = info.get("city")
+        result["org"] = info.get("org")
+    except Exception as error:
+        result["geo"] = "failed: " + type(error).__name__
+
+    return jsonify(result)
 
 # -----------------------------------------------------
 # START THE SERVER
