@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Earn sustainability points and track your eco-friendly commuting achievements.">
+
+    <title>Rewards | Carbon Wallet</title>
+
+    <!-- Emoji favicon (no extra file needed) -->
+    <link rel="icon"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌱%3C/text%3E%3C/svg%3E">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Lets keyboard users skip the navigation -->
+    <a class="skip-link" href="#mainContent">Skip to main content</a>
+
+    <!-- HEADER -->
+    <header>
+
+        <div class="logo">
+            <h1>🌱 Carbon Wallet</h1>
+            <p>Track your commute. Reduce your carbon footprint.</p>
+        </div>
+
+        <!-- NAVIGATION -->
+        <nav aria-label="Main navigation">
+            <a href="index.html">Dashboard</a>
+            <a href="track.html">Track Commute</a>
+            <a href="analytics.html">Analytics</a>
+            <a href="history.html">History</a>
+            <a href="insights.html">Smart Insights</a>
+            <a href="rewards.html" aria-current="page">Rewards</a>
+        </nav>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main id="mainContent">
+
+        <noscript>
+            <p class="notice notice-error">
+                Carbon Wallet needs JavaScript to show your rewards.
+                Please enable JavaScript in your browser.
+            </p>
+        </noscript>
+
+        <!-- PAGE INTRODUCTION -->
+        <section class="page-intro">
+
+            <h2>🏆 Your Sustainability Rewards</h2>
+
+            <p>
+                Every greener journey brings you closer
+                to building a sustainable future.
+            </p>
+
+        </section>
+
+
+        <!-- Loading / error messages for data loading -->
+        <p id="rewardsMessage" role="status" aria-live="polite"></p>
+
+
+        <!-- REWARD SUMMARY -->
+        <section>
+
+            <h2>Your Reward Summary</h2>
+
+            <div class="dashboard-cards">
+
+                <article class="card">
+                    <h3>⭐ Total Points</h3>
+                    <p id="totalRewardPoints">0</p>
+                    <span>Points earned from commuting</span>
+                </article>
+
+                <article class="card">
+                    <h3>🌿 Sustainable Journeys</h3>
+                    <p id="rewardSustainableCommutes">0</p>
+                    <span>Walking, bicycle, metro, bus and carpool journeys</span>
+                </article>
+
+                <article class="card">
+                    <h3>🚲 Green Journeys</h3>
+                    <p id="rewardGreenCommutes">0</p>
+                    <span>Walking and bicycle journeys</span>
+                </article>
+
+                <article class="card">
+                    <h3>🌱 Carbon Saved</h3>
+                    <p id="rewardCarbonSaved">0 kg</p>
+                    <span>Estimated savings compared with a car-travel baseline</span>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- NEXT MILESTONE -->
+        <section class="milestone-section">
+
+            <h2>🎯 Your Next Milestone</h2>
+
+            <article class="card">
+
+                <h3 id="nextMilestoneTitle">
+                    Start Your Green Journey
+                </h3>
+
+                <p id="nextMilestoneDescription">
+                    Record a walking or bicycle journey
+                    to begin earning achievements.
+                </p>
+
+                <div class="progress-track"
+                    role="progressbar"
+                    aria-labelledby="nextMilestoneTitle"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                    aria-valuenow="0"
+                    id="milestoneProgress">
+
+                    <div class="progress-fill" id="progressFill"></div>
+
+                </div>
+
+                <p id="progressText">0% completed</p>
+
+            </article>
+
+        </section>
+
+
+        <!-- ACHIEVEMENTS -->
+        <section class="rewards-section">
+
+            <h2>🎖️ Sustainability Achievements</h2>
+
+            <p>
+                Complete sustainable commuting milestones
+                to unlock achievements.
+                A <strong>green journey</strong> is walking or cycling.
+                A <strong>sustainable journey</strong> is any journey that earns
+                points: walking, bicycle, metro, bus or carpool.
+            </p>
+
+            <div class="dashboard-cards">
+
+                <!-- Achievement 1: first green journey -->
+                <article class="card achievement-card locked" id="firstGreenCard">
+                    <h3>🌿 First Green Step</h3>
+                    <p>Record your first walking or bicycle journey.</p>
+                    <span id="firstGreenBadge" class="badge badge-locked">🔒 Locked</span>
+                    <progress id="firstGreenProgress" max="1" value="0"
+                        aria-label="First Green Step progress">0%</progress>
+                    <span id="firstGreenStatus">Not achieved yet</span>
+                    <span id="firstGreenDate" class="achievement-date"></span>
+                </article>
+
+                <!-- Achievement 2: 5 green journeys -->
+                <article class="card achievement-card locked" id="greenExplorerCard">
+                    <h3>🚲 Green Explorer</h3>
+                    <p>Complete 5 walking or bicycle journeys.</p>
+                    <span id="greenExplorerBadge" class="badge badge-locked">🔒 Locked</span>
+                    <progress id="greenExplorerProgress" max="5" value="0"
+                        aria-label="Green Explorer progress">0%</progress>
+                    <span id="greenExplorerStatus">0 / 5 journeys</span>
+                    <span id="greenExplorerDate" class="achievement-date"></span>
+                </article>
+
+                <!-- Achievement 3: 10 sustainable journeys -->
+                <article class="card achievement-card locked" id="ecoChampionCard">
+                    <h3>🌳 Eco Champion</h3>
+                    <p>Complete 10 sustainable journeys.</p>
+                    <span id="ecoChampionBadge" class="badge badge-locked">🔒 Locked</span>
+                    <progress id="ecoChampionProgress" max="10" value="0"
+                        aria-label="Eco Champion progress">0%</progress>
+                    <span id="ecoChampionStatus">0 / 10 journeys</span>
+                    <span id="ecoChampionDate" class="achievement-date"></span>
+                </article>
+
+                <!-- Achievement 4: 100 points -->
+                <article class="card achievement-card locked" id="sustainabilityStarCard">
+                    <h3>🏆 Sustainability Star</h3>
+                    <p>Earn 100 reward points.</p>
+                    <span id="sustainabilityStarBadge" class="badge badge-locked">🔒 Locked</span>
+                    <progress id="sustainabilityStarProgress" max="100" value="0"
+                        aria-label="Sustainability Star progress">0%</progress>
+                    <span id="sustainabilityStarStatus">0 / 100 points</span>
+                    <span id="sustainabilityStarDate" class="achievement-date"></span>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- POINTS HISTORY -->
+        <section id="pointsHistorySection" class="panel">
+
+            <h2>🧾 Points History</h2>
+
+            <p>Your 10 most recent journeys and the points each one earned.</p>
+
+            <div class="table-container">
+
+                <table>
+
+                    <caption class="visually-hidden">Reward points earned per journey</caption>
+
+                    <thead>
+                        <tr>
+                            <th scope="col">Date</th>
+                            <th scope="col">Transport</th>
+                            <th scope="col">Points earned</th>
+                            <th scope="col">Running total</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="pointsHistoryBody">
+                        <tr>
+                            <td colspan="4">No points earned yet.</td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p><a href="history.html">View all journeys →</a></p>
+
+        </section>
+
+
+        <!-- HOW POINTS WORK -->
+        <section class="rewards-section">
+
+            <h2>💡 How to Earn Points</h2>
+
+            <div class="dashboard-cards">
+
+                <article class="card">
+                    <h3>🚶 Walking</h3>
+                    <p>20 points per recorded journey</p>
+                </article>
+
+                <article class="card">
+                    <h3>🚲 Bicycle</h3>
+                    <p>20 points per recorded journey</p>
+                </article>
+
+                <article class="card">
+                    <h3>🚇 Metro / Train</h3>
+                    <p>15 points per recorded journey</p>
+                </article>
+
+                <article class="card">
+                    <h3>🚌 Bus</h3>
+                    <p>10 points per recorded journey</p>
+                </article>
+
+                <article class="card">
+                    <h3>🚘 Carpool</h3>
+                    <p>8 points per recorded journey</p>
+                </article>
+
+                <article class="card">
+                    <h3>🏍️ Motorcycle / 🚗 Car</h3>
+                    <p>0 points per recorded journey</p>
+                </article>
+
+            </div>
+
+            <p>
+                Points are calculated according to the
+                project's current reward rules.
+            </p>
+
+        </section>
+
+
+        <!-- CALL TO ACTION -->
+        <section class="sustainability-message">
+
+            <h2>Every Green Choice Counts! 🌍</h2>
+
+            <p>
+                Keep choosing sustainable transportation
+                and work towards your next achievement.
+            </p>
+
+            <a href="track.html">Record a New Commute →</a>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <p>
+            © 2026 Carbon Wallet.
+            Building a greener future together. 🌱
+        </p>
+
+        <!-- common.js fills this with the current data mode -->
+        <p id="storageNotice" class="data-notice"></p>
+
+    </footer>
+
+
+    <!-- SCRIPTS: common.js must always load first -->
+    <script src="js/common.js" defer></script>
+    <script src="js/rewards.js" defer></script>
+
+</body>
+
+</html>

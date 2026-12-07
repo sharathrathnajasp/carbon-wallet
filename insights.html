@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Get personalized sustainable commuting suggestions based on your own journeys with Carbon Wallet.">
+
+    <title>Smart Insights | Carbon Wallet</title>
+
+    <!-- Emoji favicon (no extra file needed) -->
+    <link rel="icon"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌱%3C/text%3E%3C/svg%3E">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Lets keyboard users skip the navigation -->
+    <a class="skip-link" href="#mainContent">Skip to main content</a>
+
+    <!-- HEADER -->
+    <header>
+
+        <div class="logo">
+            <h1>🌱 Carbon Wallet</h1>
+            <p>Track your commute. Reduce your carbon footprint.</p>
+        </div>
+
+        <!-- NAVIGATION -->
+        <nav aria-label="Main navigation">
+            <a href="index.html">Dashboard</a>
+            <a href="track.html">Track Commute</a>
+            <a href="analytics.html">Analytics</a>
+            <a href="history.html">History</a>
+            <a href="insights.html" aria-current="page">Smart Insights</a>
+            <a href="rewards.html">Rewards</a>
+        </nav>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main id="mainContent">
+
+        <noscript>
+            <p class="notice notice-error">
+                Carbon Wallet needs JavaScript to generate your insights.
+                Please enable JavaScript in your browser.
+            </p>
+        </noscript>
+
+        <!-- PAGE INTRODUCTION -->
+        <section class="page-intro">
+
+            <h2>💡 Smart Commute Insights</h2>
+
+            <p>
+                Discover smarter commuting habits and find
+                opportunities to reduce your carbon footprint.
+            </p>
+
+            <!-- Honest labels: two different kinds of advice -->
+            <p id="insightsModeBadge" class="mode-badge">
+                This page gives two kinds of advice.
+                <strong>Rule-based recommendations</strong> are calculated from fixed rules.
+                The <strong>AI Commute Coach</strong> is written by Google Gemini.
+            </p>
+
+        </section>
+
+
+        <!-- ENVIRONMENTAL SUMMARY -->
+        <section>
+
+            <h2>Your Environmental Performance</h2>
+
+            <div class="dashboard-cards">
+
+                <article class="card">
+                    <h3>🌫️ Total Emissions</h3>
+                    <p id="insightEmissions">0 kg</p>
+                    <span>Estimated CO₂ emissions</span>
+                </article>
+
+                <article class="card">
+                    <h3>🌱 Carbon Saved</h3>
+                    <p id="insightCarbonSaved">0 kg</p>
+                    <span>Estimated savings compared with a car-travel baseline</span>
+                </article>
+
+                <article class="card">
+                    <h3>🚲 Green Journeys</h3>
+                    <p id="greenCommutes">0</p>
+                    <span>Walking and bicycle journeys</span>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- YOUR COMMUTING PATTERNS (filled by insights.js from real records) -->
+        <section id="patternsSection" class="panel">
+
+            <h2>📈 Your Commuting Patterns</h2>
+
+            <div class="dashboard-cards">
+
+                <article class="card">
+                    <h3>Most Used Transport</h3>
+                    <p id="patternTopMode">No data yet</p>
+                    <span id="patternTopModeNote">Record journeys to see your pattern.</span>
+                </article>
+
+                <article class="card">
+                    <h3>Highest-Emission Mode</h3>
+                    <p id="patternHighestMode">No data yet</p>
+                    <span id="patternHighestModeNote">The mode producing the most CO₂ overall.</span>
+                </article>
+
+                <article class="card">
+                    <h3>Short Car or Motorcycle Trips</h3>
+                    <p id="patternShortTrips">0</p>
+                    <span>Journeys of 5 km or less that could be walked or cycled</span>
+                </article>
+
+                <article class="card">
+                    <h3>Sustainable Share</h3>
+                    <p id="patternSustainableShare">0%</p>
+                    <span>Journeys by walking, bicycle, metro, bus or carpool</span>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- AI COMMUTE COACH (Google Gemini, called through the Carbon Wallet server) -->
+        <section class="ai-assistant-section">
+
+            <article class="insight-card">
+
+                <h2>🤖 AI Commute Coach <span class="ai-badge">AI-generated</span></h2>
+
+                <p>
+                    Ask the AI coach for advice written specially for your commuting
+                    history. It looks at your totals, your transport choices, your
+                    last two weeks and your monthly goal.
+                </p>
+
+                <!-- insights.js puts the AI recommendation cards here -->
+                <div id="aiCoachResult" aria-live="polite">
+
+                    <p>
+                        Press the button below to ask the AI coach.
+                        This can take up to a minute.
+                    </p>
+
+                </div>
+
+                <button type="button" id="askAiCoach">
+                    Ask the AI Coach
+                </button>
+
+                <!-- Loading text and errors -->
+                <p id="aiCoachStatus" role="status" aria-live="polite"></p>
+
+                <!-- Which model answered, and when -->
+                <p id="aiCoachTimestamp" class="timestamp"></p>
+
+                <p class="ai-note">
+                    Privacy: only anonymous totals of your commutes are sent to Google
+                    Gemini. Your name and email are never shared. AI advice can contain
+                    mistakes, and all savings are estimates.
+                </p>
+
+            </article>
+
+        </section>
+
+
+        <!-- RULE-BASED RECOMMENDATIONS -->
+        <section class="ai-assistant-section">
+
+            <article class="insight-card">
+
+                <h2>📋 Rule-based Recommendations</h2>
+
+                <p>
+                    Instant advice from fixed rules applied to your recorded journeys.
+                    This does not use AI, and it works even when the AI coach is unavailable.
+                </p>
+
+                <!-- insights.js puts the rule-based cards here (each with a reason) -->
+                <div id="aiSuggestion" aria-live="polite">
+
+                    <p>
+                        Your personalized recommendations
+                        will appear here once your commute
+                        data is available.
+                    </p>
+
+                </div>
+
+                <button type="button" id="generateInsights">
+                    Generate Rule-based Recommendations
+                </button>
+
+                <!-- Loading text and errors -->
+                <p id="aiStatus" role="status" aria-live="polite"></p>
+
+                <!-- Shown after recommendations are generated -->
+                <p id="insightsTimestamp" class="timestamp"></p>
+
+            </article>
+
+        </section>
+
+
+        <!-- EMPTY STATE (shown by insights.js when there are no commutes) -->
+        <section id="insightsEmptyState" class="empty-state" hidden>
+
+            <h2>No commutes to analyse yet</h2>
+
+            <p>
+                Smart Insights needs your recorded journeys to give useful advice.
+                Record a few commutes and come back.
+            </p>
+
+            <a href="track.html" class="primary-link">Record a commute</a>
+
+        </section>
+
+
+        <!-- HOW INSIGHTS WORK -->
+        <section class="calculation-info">
+
+            <details>
+
+                <summary>How are these recommendations created?</summary>
+
+                <p>
+                    <strong>Rule-based recommendations</strong> check your recorded journeys
+                    against simple rules in your browser. For example, they look for car or
+                    motorcycle trips of 5 km or less, your highest-emission transport mode,
+                    and how many of your journeys were sustainable this week and this month.
+                </p>
+
+                <p>
+                    The <strong>AI Commute Coach</strong> works differently. Our server builds
+                    an anonymous summary of your journeys (totals, transport mix, last 7 days
+                    compared with the 7 days before, and savings calculated by our own code)
+                    and sends it to Google Gemini. Gemini writes the advice, and our server
+                    checks and cleans it before showing it to you. The secret API key stays on
+                    the server and is never sent to your browser.
+                </p>
+
+                <p>
+                    Every recommendation explains which of your numbers led to it.
+                </p>
+
+            </details>
+
+        </section>
+
+
+        <!-- SUSTAINABLE TRAVEL TIPS -->
+        <section>
+
+            <h2>🌍 Sustainable Travel Tips</h2>
+
+            <div class="dashboard-cards">
+
+                <article class="card">
+                    <h3>🚶 Walk Short Distances</h3>
+                    <p>
+                        Consider walking for nearby destinations
+                        whenever it is safe and practical.
+                    </p>
+                </article>
+
+                <article class="card">
+                    <h3>🚌 Choose Public Transport</h3>
+                    <p>
+                        Buses and metro services can reduce
+                        per-passenger emissions.
+                    </p>
+                </article>
+
+                <article class="card">
+                    <h3>🚘 Share Your Ride</h3>
+                    <p>
+                        Carpooling helps distribute vehicle
+                        emissions among passengers.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- NEXT ACTION -->
+        <section class="sustainability-message">
+
+            <h2>Make Your Next Journey Greener! 🌱</h2>
+
+            <p>
+                Start tracking your journeys and work towards
+                a more sustainable commuting routine.
+            </p>
+
+            <a href="track.html">Record a Commute →</a>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <p>
+            © 2026 Carbon Wallet.
+            Building a greener future together. 🌱
+        </p>
+
+        <!-- common.js fills this with the current data mode -->
+        <p id="storageNotice" class="data-notice"></p>
+
+    </footer>
+
+
+    <!-- SCRIPTS: common.js must always load first -->
+    <script src="js/common.js" defer></script>
+    <script src="js/insights.js" defer></script>
+
+</body>
+
+</html>

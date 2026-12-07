@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Record your daily journeys and calculate your estimated carbon emissions.">
+
+    <title>Track Commute | Carbon Wallet</title>
+
+    <!-- Emoji favicon (no extra file needed) -->
+    <link rel="icon"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌱%3C/text%3E%3C/svg%3E">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Lets keyboard users skip the navigation -->
+    <a class="skip-link" href="#mainContent">Skip to main content</a>
+
+    <!-- HEADER -->
+    <header>
+
+        <div class="logo">
+            <h1>🌱 Carbon Wallet</h1>
+            <p>Track your commute. Reduce your carbon footprint.</p>
+        </div>
+
+        <!-- NAVIGATION -->
+        <nav aria-label="Main navigation">
+            <a href="index.html">Dashboard</a>
+            <a href="track.html" aria-current="page">Track Commute</a>
+            <a href="analytics.html">Analytics</a>
+            <a href="history.html">History</a>
+            <a href="insights.html">Smart Insights</a>
+            <a href="rewards.html">Rewards</a>
+        </nav>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main id="mainContent">
+
+        <noscript>
+            <p class="notice notice-error">
+                Carbon Wallet needs JavaScript to save your commutes.
+                Please enable JavaScript in your browser.
+            </p>
+        </noscript>
+
+        <!-- PAGE INTRODUCTION -->
+        <section class="page-intro">
+
+            <h2>🚲 Track Your Commute</h2>
+
+            <p>
+                Record your daily journeys and understand
+                their environmental impact.
+            </p>
+
+        </section>
+
+
+        <!-- COMMUTE FORM -->
+        <section id="commute" class="tracker-section">
+
+            <h2>Record Your Journey</h2>
+
+            <p>
+                Fill in all three fields. Fields marked
+                <span aria-hidden="true">*</span>
+                <span class="visually-hidden">with an asterisk</span>
+                are required.
+            </p>
+
+            <!-- novalidate: track.js shows our own friendly error messages -->
+            <form id="commuteForm" novalidate>
+
+                <!-- TRAVEL DATE -->
+                <div class="form-group">
+
+                    <label for="travel-date">
+                        Travel Date <span aria-hidden="true">*</span>
+                    </label>
+
+                    <input
+                        type="date"
+                        id="travel-date"
+                        name="travel-date"
+                        required
+                        aria-describedby="dateHelp dateError"
+                    >
+
+                    <small id="dateHelp" class="field-help">
+                        Choose today or an earlier date. Future dates are not allowed.
+                    </small>
+
+                    <small id="dateError" class="field-error" role="alert"></small>
+
+                </div>
+
+
+                <!-- TRAVEL DISTANCE -->
+                <div class="form-group">
+
+                    <label for="distance">
+                        Travel Distance (km) <span aria-hidden="true">*</span>
+                    </label>
+
+                    <input
+                        type="number"
+                        id="distance"
+                        name="distance"
+                        placeholder="Example: 5.5"
+                        min="0.1"
+                        max="1000"
+                        step="0.1"
+                        inputmode="decimal"
+                        required
+                        aria-describedby="distanceHelp distanceError"
+                    >
+
+                    <small id="distanceHelp" class="field-help">
+                        One-way distance of this journey, from 0.1 km to 1000 km.
+                    </small>
+
+                    <small id="distanceError" class="field-error" role="alert"></small>
+
+                </div>
+
+
+                <!-- TRANSPORT MODE -->
+                <div class="form-group">
+
+                    <label for="transport">
+                        Transport Mode <span aria-hidden="true">*</span>
+                    </label>
+
+                    <select
+                        id="transport"
+                        name="transport"
+                        required
+                        aria-describedby="transportError"
+                    >
+
+                        <option value="">Choose transport mode</option>
+
+                        <option value="walking">🚶 Walking</option>
+
+                        <option value="bicycle">🚲 Bicycle</option>
+
+                        <option value="bus">🚌 Bus</option>
+
+                        <option value="metro">🚇 Metro / Train</option>
+
+                        <option value="motorcycle">🏍️ Motorcycle</option>
+
+                        <option value="car">🚗 Car</option>
+
+                        <option value="carpool">🚘 Carpool</option>
+
+                    </select>
+
+                    <small id="transportError" class="field-error" role="alert"></small>
+
+                </div>
+
+
+                <!-- LIVE PREVIEW (updated by track.js while the user types) -->
+                <div id="commutePreview" class="preview-box" aria-live="polite">
+
+                    <h3>Live Preview</h3>
+
+                    <p id="previewPlaceholder">
+                        Enter a distance and choose a transport mode
+                        to see your estimated results.
+                    </p>
+
+                    <dl id="previewResults" hidden>
+
+                        <div>
+                            <dt>Estimated CO₂ emissions</dt>
+                            <dd id="previewEmissions">0 kg</dd>
+                        </div>
+
+                        <div>
+                            <dt>Estimated carbon saved (vs car)</dt>
+                            <dd id="previewSaved">0 kg</dd>
+                        </div>
+
+                        <div>
+                            <dt>Reward points</dt>
+                            <dd id="previewPoints">0 points</dd>
+                        </div>
+
+                    </dl>
+
+                    <p id="previewTip"></p>
+
+                </div>
+
+
+                <!-- SUBMIT BUTTON (type="submit" so pressing Enter also saves) -->
+                <button
+                    type="submit"
+                    id="saveCommute"
+                >
+                    Save My Commute
+                </button>
+
+            </form>
+
+            <!-- FEEDBACK MESSAGE (success or error) -->
+            <p id="formMessage" role="status" aria-live="polite"></p>
+
+        </section>
+
+
+        <!-- HOW IT IS CALCULATED -->
+        <section class="calculation-info">
+
+            <details>
+
+                <summary>How are emissions and points calculated?</summary>
+
+                <p>
+                    Emissions = Distance × Emission factor.
+                    These are estimates, not measured values.
+                    Carbon saved compares your journey with the same
+                    distance travelled by car (0.0643 kg CO₂e per km).
+                </p>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <caption class="visually-hidden">
+                            Emission factors and reward points by transport mode
+                        </caption>
+
+                        <thead>
+                            <tr>
+                                <th scope="col">Transport</th>
+                                <th scope="col">kg CO₂e per km</th>
+                                <th scope="col">Points</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr><td>Walking</td><td>0</td><td>20</td></tr>
+                            <tr><td>Bicycle</td><td>0</td><td>20</td></tr>
+                            <tr><td>Metro / Train</td><td>0.0059</td><td>15</td></tr>
+                            <tr><td>Bus</td><td>0.0138</td><td>10</td></tr>
+                            <tr><td>Carpool</td><td>0.03215</td><td>8</td></tr>
+                            <tr><td>Motorcycle</td><td>0.0345</td><td>0</td></tr>
+                            <tr><td>Car</td><td>0.0643</td><td>0</td></tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </details>
+
+        </section>
+
+
+        <!-- TRANSPORT GUIDANCE -->
+        <section class="transport-info">
+
+            <h2>Choose Greener Transportation 🌱</h2>
+
+            <div class="dashboard-cards">
+
+                <article class="card">
+                    <h3>🚶 Walking</h3>
+                    <p>A zero-tailpipe-emission option for short journeys.</p>
+                </article>
+
+                <article class="card">
+                    <h3>🚲 Bicycle</h3>
+                    <p>An active and environmentally friendly travel option.</p>
+                </article>
+
+                <article class="card">
+                    <h3>🚌 Public Transport</h3>
+                    <p>Sharing transport can reduce emissions per passenger.</p>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- NAVIGATION SHORTCUT -->
+        <section class="sustainability-message">
+
+            <h2>Your Journey Matters!</h2>
+
+            <p>
+                Every journey you record helps you understand
+                your commuting habits and environmental impact.
+            </p>
+
+            <a href="analytics.html">Explore Your Analytics →</a>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <p>
+            © 2026 Carbon Wallet.
+            Building a greener future together. 🌱
+        </p>
+
+        <!-- common.js fills this with the current data mode (browser storage or server) -->
+        <p id="storageNotice" class="data-notice"></p>
+
+    </footer>
+
+
+    <!-- SCRIPTS: common.js must always load first -->
+    <script src="js/common.js" defer></script>
+    <script src="js/track.js" defer></script>
+
+</body>
+
+</html>

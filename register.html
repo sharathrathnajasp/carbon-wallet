@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Create a Carbon Wallet account to start tracking your sustainable commutes.">
+
+    <title>Create account | Carbon Wallet</title>
+
+    <!-- Emoji favicon (no extra file needed) -->
+    <link rel="icon"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌱%3C/text%3E%3C/svg%3E">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Lets keyboard users skip the header -->
+    <a class="skip-link" href="#mainContent">Skip to main content</a>
+
+    <!-- HEADER (no navigation: you must log in first) -->
+    <header>
+
+        <div class="logo">
+            <h1>🌱 Carbon Wallet</h1>
+            <p>Track your commute. Reduce your carbon footprint.</p>
+        </div>
+
+    </header>
+
+
+    <main id="mainContent">
+
+        <noscript>
+            <p class="notice notice-error">
+                Carbon Wallet needs JavaScript to create your account.
+                Please enable JavaScript in your browser.
+            </p>
+        </noscript>
+
+        <section class="auth-card">
+
+            <h2>Create your account</h2>
+
+            <p>It takes less than a minute. Your commutes will be saved to your own account.</p>
+
+            <!-- novalidate: auth.js shows our own friendly error messages -->
+            <form id="registerForm" method="post" novalidate>
+
+                <div class="form-group">
+
+                    <label for="registerName">Your name</label>
+
+                    <input
+                        type="text"
+                        id="registerName"
+                        name="name"
+                        autocomplete="name"
+                        maxlength="100"
+                        required
+                        aria-describedby="registerNameError"
+                    >
+
+                    <small id="registerNameError" class="field-error" role="alert"></small>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="registerEmail">Email address</label>
+
+                    <input
+                        type="email"
+                        id="registerEmail"
+                        name="email"
+                        autocomplete="email"
+                        required
+                        aria-describedby="registerEmailError"
+                    >
+
+                    <small id="registerEmailError" class="field-error" role="alert"></small>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="registerPassword">Password</label>
+
+                    <input
+                        type="password"
+                        id="registerPassword"
+                        name="password"
+                        autocomplete="new-password"
+                        required
+                        aria-describedby="registerPasswordHelp registerPasswordError"
+                    >
+
+                    <small id="registerPasswordHelp" class="field-help">
+                        At least 8 characters.
+                    </small>
+
+                    <small id="registerPasswordError" class="field-error" role="alert"></small>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="registerConfirm">Confirm password</label>
+
+                    <input
+                        type="password"
+                        id="registerConfirm"
+                        name="confirm"
+                        autocomplete="new-password"
+                        required
+                        aria-describedby="registerConfirmError"
+                    >
+
+                    <small id="registerConfirmError" class="field-error" role="alert"></small>
+
+                </div>
+
+                <button type="submit" id="registerButton">Create account</button>
+
+            </form>
+
+            <!-- Success or error message -->
+            <p id="registerMessage" role="status" aria-live="polite"></p>
+
+            <p class="auth-switch">
+                Already have an account?
+                <a href="login.html">Log in</a>
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <footer class="footer">
+
+        <p>
+            © 2026 Carbon Wallet.
+            Building a greener future together. 🌱
+        </p>
+
+    </footer>
+
+
+    <!-- SCRIPTS: common.js must always load first -->
+    <script src="js/common.js" defer></script>
+    <script src="js/auth.js" defer></script>
+
+</body>
+
+</html>

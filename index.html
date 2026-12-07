@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Carbon Wallet helps you track your commuting emissions and build sustainable travel habits.">
+
+    <title>Dashboard | Carbon Wallet</title>
+
+    <!-- Emoji favicon (no extra file needed) -->
+    <link rel="icon"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌱%3C/text%3E%3C/svg%3E">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Lets keyboard users skip the navigation -->
+    <a class="skip-link" href="#mainContent">Skip to main content</a>
+
+    <!-- HEADER AND NAVIGATION -->
+    <header>
+
+        <div class="logo">
+            <h1>🌱 Carbon Wallet</h1>
+            <p>Track your commute. Reduce your carbon footprint.</p>
+        </div>
+
+        <nav aria-label="Main navigation">
+            <a href="index.html" aria-current="page">Dashboard</a>
+            <a href="track.html">Track Commute</a>
+            <a href="analytics.html">Analytics</a>
+            <a href="history.html">History</a>
+            <a href="insights.html">Smart Insights</a>
+            <a href="rewards.html">Rewards</a>
+        </nav>
+
+    </header>
+
+
+    <!-- MAIN DASHBOARD -->
+    <main id="mainContent">
+
+        <noscript>
+            <p class="notice notice-error">
+                Carbon Wallet needs JavaScript to show your commute data.
+                Please enable JavaScript in your browser.
+            </p>
+        </noscript>
+
+        <!-- WELCOME SECTION -->
+        <section id="dashboard">
+
+            <h2>Welcome to Carbon Wallet! 🌍</h2>
+
+            <p>
+                Every sustainable journey makes a difference.
+                Track your travel, monitor emissions and
+                contribute towards a greener future.
+            </p>
+
+            <div class="dashboard-actions">
+                <a href="track.html" class="primary-link">
+                    + Record a Commute
+                </a>
+
+                <a href="analytics.html" class="secondary-link">
+                    View Analytics
+                </a>
+            </div>
+
+        </section>
+
+
+        <!-- EMPTY STATE (shown by dashboard.js only when there are no commutes) -->
+        <section id="dashboardEmptyState" class="empty-state" hidden>
+
+            <h2>No commutes recorded yet</h2>
+
+            <p>
+                Record your first journey and your emissions, carbon
+                savings and reward points will appear here.
+            </p>
+
+            <a href="track.html" class="primary-link">Record your first commute</a>
+
+        </section>
+
+        <!-- Loading / error messages for data loading -->
+        <p id="dashboardMessage" role="status" aria-live="polite"></p>
+
+
+        <!-- SUSTAINABILITY OVERVIEW -->
+        <section id="overview">
+
+            <h2>My Sustainability Overview</h2>
+
+            <p>Your commuting performance at a glance.</p>
+
+            <div class="dashboard-cards">
+
+                <article class="card">
+                    <h3>🌫️ Total CO₂ Emissions</h3>
+                    <p id="totalEmissions">0 kg</p>
+                    <span>Estimated emissions</span>
+                </article>
+
+                <article class="card">
+                    <h3>🌱 Carbon Saved</h3>
+                    <p id="carbonSaved">0 kg</p>
+                    <span>Estimated savings compared with a car-travel baseline</span>
+                </article>
+
+                <article class="card">
+                    <h3>🏆 Reward Points</h3>
+                    <p id="rewardPoints">0 points</p>
+                    <span>Your sustainability rewards</span>
+                </article>
+
+                <article class="card">
+                    <h3>🚶 Total Commutes</h3>
+                    <p id="totalCommutes">0</p>
+                    <span>Journeys recorded</span>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- WEEKLY EMISSIONS OVERVIEW (last 7 days, filled by dashboard.js) -->
+        <section id="weeklyOverview" class="panel">
+
+            <h2>📅 Last 7 Days</h2>
+
+            <p>Estimated CO₂ emissions for each of the past seven days.</p>
+
+            <div class="dashboard-cards">
+
+                <article class="card">
+                    <h3>Weekly Emissions</h3>
+                    <p id="weeklyEmissions">0 kg</p>
+                    <span>Estimated CO₂ in the last 7 days</span>
+                </article>
+
+                <article class="card">
+                    <h3>Weekly Journeys</h3>
+                    <p id="weeklyCommutes">0</p>
+                    <span>Journeys in the last 7 days</span>
+                </article>
+
+            </div>
+
+            <!-- dashboard.js adds one row (day label + bar + value) per day -->
+            <div id="weeklyBars" class="weekly-bars"
+                role="group" aria-label="Daily emissions for the last 7 days">
+            </div>
+
+            <p id="weeklyEmpty">No journeys recorded in the last 7 days.</p>
+
+        </section>
+
+
+        <!-- MONTHLY ECO GOAL -->
+        <section id="goalSection" class="panel">
+
+            <h2>🎯 Monthly Eco Goal</h2>
+
+            <article class="card">
+
+                <h3 id="goalTitle">Sustainable journeys this month</h3>
+
+                <p id="goalSummary">0 of 20 sustainable journeys</p>
+
+                <div class="progress-track"
+                    id="goalProgress"
+                    role="progressbar"
+                    aria-labelledby="goalTitle"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                    aria-valuenow="0">
+
+                    <div class="progress-fill" id="goalFill"></div>
+
+                </div>
+
+                <span id="goalStatus">
+                    Walking, bicycle, metro, bus and carpool journeys count towards this goal.
+                </span>
+
+            </article>
+
+        </section>
+
+
+        <!-- RECENT COMMUTES -->
+        <section id="recentSection" class="panel">
+
+            <h2>🕒 Recent Commutes</h2>
+
+            <div class="table-container">
+
+                <table>
+
+                    <caption class="visually-hidden">Your five most recent commutes</caption>
+
+                    <thead>
+                        <tr>
+                            <th scope="col">Date</th>
+                            <th scope="col">Transport</th>
+                            <th scope="col">Distance (km)</th>
+                            <th scope="col">CO₂ (kg)</th>
+                            <th scope="col">Points</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="recentCommutesBody">
+                        <tr>
+                            <td colspan="5">No commute records available yet.</td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p><a href="history.html">View full history →</a></p>
+
+        </section>
+
+
+        <!-- QUICK NAVIGATION -->
+        <section class="quick-links">
+
+            <h2>Explore Carbon Wallet</h2>
+
+            <div class="dashboard-cards">
+
+                <article class="card">
+                    <h3>🚲 Track Commute</h3>
+                    <p>Record your daily travel distance and transport mode.</p>
+                    <a href="track.html">Start Tracking →</a>
+                </article>
+
+                <article class="card">
+                    <h3>📊 Analytics</h3>
+                    <p>Understand your emissions through interactive graphs.</p>
+                    <a href="analytics.html">View Reports →</a>
+                </article>
+
+                <article class="card">
+                    <h3>📜 History</h3>
+                    <p>Search, filter and manage every journey you have recorded.</p>
+                    <a href="history.html">View History →</a>
+                </article>
+
+                <article class="card">
+                    <h3>💡 Smart Insights</h3>
+                    <p>Get suggestions based on your own commuting patterns.</p>
+                    <a href="insights.html">Explore Insights →</a>
+                </article>
+
+                <article class="card">
+                    <h3>🎁 Rewards</h3>
+                    <p>Track your points and celebrate eco-friendly milestones.</p>
+                    <a href="rewards.html">View Rewards →</a>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- SUSTAINABILITY MESSAGE -->
+        <section class="sustainability-message">
+
+            <h2>Small Journeys. Big Impact. 🌿</h2>
+
+            <p>
+                Choose sustainable transportation whenever possible.
+                Every greener commute is a step towards a healthier planet.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <p>
+            © 2026 Carbon Wallet.
+            Building a greener future together. 🌱
+        </p>
+
+        <!-- common.js fills this with the current data mode (browser storage or server) -->
+        <p id="storageNotice" class="data-notice"></p>
+
+    </footer>
+
+
+    <!-- SCRIPTS: common.js must always load first -->
+    <script src="js/common.js" defer></script>
+    <script src="js/dashboard.js" defer></script>
+
+</body>
+
+</html>

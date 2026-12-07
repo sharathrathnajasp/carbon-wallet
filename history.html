@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="View, search and manage your recorded commuting history.">
+
+    <title>Commute History | Carbon Wallet</title>
+
+    <!-- Emoji favicon (no extra file needed) -->
+    <link rel="icon"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌱%3C/text%3E%3C/svg%3E">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Lets keyboard users skip the navigation -->
+    <a class="skip-link" href="#mainContent">Skip to main content</a>
+
+    <!-- HEADER -->
+    <header>
+
+        <div class="logo">
+            <h1>🌱 Carbon Wallet</h1>
+            <p>Track your commute. Reduce your carbon footprint.</p>
+        </div>
+
+        <!-- NAVIGATION -->
+        <nav aria-label="Main navigation">
+            <a href="index.html">Dashboard</a>
+            <a href="track.html">Track Commute</a>
+            <a href="analytics.html">Analytics</a>
+            <a href="history.html" aria-current="page">History</a>
+            <a href="insights.html">Smart Insights</a>
+            <a href="rewards.html">Rewards</a>
+        </nav>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main id="mainContent">
+
+        <noscript>
+            <p class="notice notice-error">
+                Carbon Wallet needs JavaScript to show your commute history.
+                Please enable JavaScript in your browser.
+            </p>
+        </noscript>
+
+        <!-- PAGE INTRODUCTION -->
+        <section class="page-intro">
+
+            <h2>📜 Commute History</h2>
+
+            <p>
+                Review your recorded journeys and monitor
+                your sustainable commuting progress.
+            </p>
+
+        </section>
+
+
+        <!-- HISTORY SUMMARY (totals for ALL recorded journeys) -->
+        <section class="dashboard-cards">
+
+            <article class="card">
+                <h3>Total Journeys</h3>
+                <p id="historyTotalCommutes">0</p>
+                <span>Recorded trips</span>
+            </article>
+
+            <article class="card">
+                <h3>Total Distance</h3>
+                <p id="historyTotalDistance">0 km</p>
+                <span>Distance travelled</span>
+            </article>
+
+            <article class="card">
+                <h3>Total Emissions</h3>
+                <p id="historyTotalEmissions">0 kg</p>
+                <span>Estimated CO₂ emissions</span>
+            </article>
+
+            <article class="card">
+                <h3>Total Points</h3>
+                <p id="historyTotalPoints">0</p>
+                <span>Reward points earned</span>
+            </article>
+
+        </section>
+
+
+        <!-- SEARCH AND FILTER -->
+        <section class="history-section">
+
+            <h2>All Recorded Journeys</h2>
+
+            <div class="history-controls">
+
+                <!-- SEARCH -->
+                <div class="form-group">
+
+                    <label for="historySearch">Search journeys</label>
+
+                    <input
+                        type="search"
+                        id="historySearch"
+                        placeholder="Search by transport or date..."
+                    >
+
+                </div>
+
+
+                <!-- TRANSPORT FILTER -->
+                <div class="form-group">
+
+                    <label for="transportFilter">Filter by transport</label>
+
+                    <select id="transportFilter">
+
+                        <option value="all">All transport modes</option>
+                        <option value="walking">Walking</option>
+                        <option value="bicycle">Bicycle</option>
+                        <option value="bus">Bus</option>
+                        <option value="metro">Metro / Train</option>
+                        <option value="motorcycle">Motorcycle</option>
+                        <option value="car">Car</option>
+                        <option value="carpool">Carpool</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- DATE RANGE -->
+                <div class="form-group">
+                    <label for="historyFrom">From date</label>
+                    <input type="date" id="historyFrom">
+                </div>
+
+                <div class="form-group">
+                    <label for="historyTo">To date</label>
+                    <input type="date" id="historyTo">
+                </div>
+
+
+                <!-- SORT -->
+                <div class="form-group">
+
+                    <label for="historySort">Sort journeys</label>
+
+                    <select id="historySort">
+
+                        <option value="newest">Newest first</option>
+                        <option value="oldest">Oldest first</option>
+                        <option value="distanceHigh">Highest distance</option>
+                        <option value="distanceLow">Lowest distance</option>
+                        <option value="emissionsHigh">Highest emissions</option>
+                        <option value="emissionsLow">Lowest emissions</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <!-- ACTION BUTTONS -->
+            <div class="history-actions">
+                <button type="button" id="resetHistoryFilters">Reset filters</button>
+                <button type="button" id="exportCsv">Export CSV</button>
+            </div>
+
+            <!-- How many records match the current filters -->
+            <p id="historyResultCount" role="status" aria-live="polite"></p>
+
+
+            <!-- HISTORY TABLE -->
+            <div class="table-container">
+
+                <table>
+
+                    <caption class="visually-hidden">All recorded commutes</caption>
+
+                    <thead>
+
+                        <tr>
+                            <th scope="col">Date</th>
+                            <th scope="col">Transport Mode</th>
+                            <th scope="col">Distance (km)</th>
+                            <th scope="col">CO₂ Emissions (kg)</th>
+                            <th scope="col">Points</th>
+                            <th scope="col">Actions</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="historyBody">
+
+                        <tr>
+                            <td colspan="6">
+                                No commute records available yet.
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- PAGINATION (10 records per page, handled by history.js) -->
+            <nav id="historyPagination" class="pagination" aria-label="History pages" hidden>
+
+                <button type="button" id="historyPrev">← Previous</button>
+
+                <span id="historyPageInfo">Page 1 of 1</span>
+
+                <button type="button" id="historyNext">Next →</button>
+
+            </nav>
+
+            <!-- Messages: loading, deleted, updated, exported, errors -->
+            <p id="historyMessage" role="status" aria-live="polite"></p>
+
+        </section>
+
+
+        <!-- NEXT ACTION -->
+        <section class="sustainability-message">
+
+            <h2>Keep Building Greener Habits! 🌱</h2>
+
+            <p>
+                Every recorded journey helps you understand
+                your environmental impact.
+            </p>
+
+            <a href="track.html">+ Record a New Commute</a>
+
+        </section>
+
+    </main>
+
+
+    <!-- DELETE CONFIRMATION DIALOG (opened by history.js) -->
+    <dialog id="deleteDialog" aria-labelledby="deleteDialogTitle">
+
+        <form method="dialog">
+
+            <h2 id="deleteDialogTitle">Delete this commute?</h2>
+
+            <p id="deleteDialogText">This action cannot be undone.</p>
+
+            <div class="dialog-buttons">
+                <button type="submit" value="cancel" id="cancelDelete">Cancel</button>
+                <button type="submit" value="confirm" id="confirmDelete">Delete</button>
+            </div>
+
+        </form>
+
+    </dialog>
+
+
+    <!-- EDIT DIALOG (opened by history.js) -->
+    <dialog id="editDialog" aria-labelledby="editDialogTitle">
+
+        <form id="editForm" novalidate>
+
+            <h2 id="editDialogTitle">Edit commute</h2>
+
+            <input type="hidden" id="editId">
+
+            <div class="form-group">
+                <label for="editDate">Travel Date</label>
+                <input type="date" id="editDate" required>
+            </div>
+
+            <div class="form-group">
+                <label for="editDistance">Travel Distance (km)</label>
+                <input type="number" id="editDistance" min="0.1" max="1000" step="0.1" inputmode="decimal" required>
+            </div>
+
+            <div class="form-group">
+                <label for="editTransport">Transport Mode</label>
+                <select id="editTransport" required>
+                    <option value="walking">🚶 Walking</option>
+                    <option value="bicycle">🚲 Bicycle</option>
+                    <option value="bus">🚌 Bus</option>
+                    <option value="metro">🚇 Metro / Train</option>
+                    <option value="motorcycle">🏍️ Motorcycle</option>
+                    <option value="car">🚗 Car</option>
+                    <option value="carpool">🚘 Carpool</option>
+                </select>
+            </div>
+
+            <p id="editError" class="field-error" role="alert"></p>
+
+            <div class="dialog-buttons">
+                <button type="button" id="cancelEdit">Cancel</button>
+                <button type="submit" id="saveEdit">Save changes</button>
+            </div>
+
+        </form>
+
+    </dialog>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <p>
+            © 2026 Carbon Wallet.
+            Building a greener future together. 🌱
+        </p>
+
+        <!-- common.js fills this with the current data mode (browser storage or server) -->
+        <p id="storageNotice" class="data-notice"></p>
+
+    </footer>
+
+
+    <!-- SCRIPTS: common.js must always load first -->
+    <script src="js/common.js" defer></script>
+    <script src="js/history.js" defer></script>
+
+</body>
+
+</html>

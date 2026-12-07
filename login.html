@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Log in to Carbon Wallet to track your commutes and carbon savings.">
+
+    <title>Log in | Carbon Wallet</title>
+
+    <!-- Emoji favicon (no extra file needed) -->
+    <link rel="icon"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌱%3C/text%3E%3C/svg%3E">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Lets keyboard users skip the header -->
+    <a class="skip-link" href="#mainContent">Skip to main content</a>
+
+    <!-- HEADER (no navigation: you must log in first) -->
+    <header>
+
+        <div class="logo">
+            <h1>🌱 Carbon Wallet</h1>
+            <p>Track your commute. Reduce your carbon footprint.</p>
+        </div>
+
+    </header>
+
+
+    <main id="mainContent">
+
+        <noscript>
+            <p class="notice notice-error">
+                Carbon Wallet needs JavaScript to log you in.
+                Please enable JavaScript in your browser.
+            </p>
+        </noscript>
+
+        <section class="auth-card">
+
+            <h2>Log in</h2>
+
+            <p>Welcome back! Log in to see your commutes and rewards.</p>
+
+            <!-- novalidate: auth.js shows our own friendly error messages -->
+            <form id="loginForm" method="post" novalidate>
+
+                <div class="form-group">
+
+                    <label for="loginEmail">Email address</label>
+
+                    <input
+                        type="email"
+                        id="loginEmail"
+                        name="email"
+                        autocomplete="email"
+                        required
+                        aria-describedby="loginEmailError"
+                    >
+
+                    <small id="loginEmailError" class="field-error" role="alert"></small>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="loginPassword">Password</label>
+
+                    <input
+                        type="password"
+                        id="loginPassword"
+                        name="password"
+                        autocomplete="current-password"
+                        required
+                        aria-describedby="loginPasswordError"
+                    >
+
+                    <small id="loginPasswordError" class="field-error" role="alert"></small>
+
+                </div>
+
+                <button type="submit" id="loginButton">Log in</button>
+
+            </form>
+
+            <!-- Success or error message -->
+            <p id="loginMessage" role="status" aria-live="polite"></p>
+
+            <p class="auth-switch">
+                New to Carbon Wallet?
+                <a href="register.html">Create an account</a>
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <footer class="footer">
+
+        <p>
+            © 2026 Carbon Wallet.
+            Building a greener future together. 🌱
+        </p>
+
+    </footer>
+
+
+    <!-- SCRIPTS: common.js must always load first -->
+    <script src="js/common.js" defer></script>
+    <script src="js/auth.js" defer></script>
+
+</body>
+
+</html>

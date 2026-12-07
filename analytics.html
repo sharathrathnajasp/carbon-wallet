@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Analyze your commuting habits and carbon emissions with Carbon Wallet.">
+
+    <title>Analytics | Carbon Wallet</title>
+
+    <!-- Emoji favicon (no extra file needed) -->
+    <link rel="icon"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌱%3C/text%3E%3C/svg%3E">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Lets keyboard users skip the navigation -->
+    <a class="skip-link" href="#mainContent">Skip to main content</a>
+
+    <!-- HEADER -->
+    <header>
+
+        <div class="logo">
+            <h1>🌱 Carbon Wallet</h1>
+            <p>Track your commute. Reduce your carbon footprint.</p>
+        </div>
+
+        <!-- NAVIGATION -->
+        <nav aria-label="Main navigation">
+            <a href="index.html">Dashboard</a>
+            <a href="track.html">Track Commute</a>
+            <a href="analytics.html" aria-current="page">Analytics</a>
+            <a href="history.html">History</a>
+            <a href="insights.html">Smart Insights</a>
+            <a href="rewards.html">Rewards</a>
+        </nav>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main id="mainContent">
+
+        <noscript>
+            <p class="notice notice-error">
+                Carbon Wallet needs JavaScript to draw your charts.
+                Please enable JavaScript in your browser.
+            </p>
+        </noscript>
+
+        <!-- PAGE INTRODUCTION -->
+        <section class="page-intro">
+
+            <h2>📊 Emissions Analytics</h2>
+
+            <p>
+                Understand your travel patterns and monitor
+                your environmental impact through visual reports.
+                All values are estimates based on the journeys you recorded.
+            </p>
+
+        </section>
+
+
+        <!-- DATE RANGE FILTER -->
+        <section id="analyticsFilter" class="panel">
+
+            <h2>Choose a Time Period</h2>
+
+            <form id="rangeForm" class="history-controls" novalidate>
+
+                <div class="form-group">
+
+                    <label for="analyticsRange">Show data for</label>
+
+                    <select id="analyticsRange">
+                        <option value="all">All time</option>
+                        <option value="7">Last 7 days</option>
+                        <option value="30">Last 30 days</option>
+                        <option value="90">Last 90 days</option>
+                        <option value="custom">Custom range</option>
+                    </select>
+
+                </div>
+
+                <!-- Only shown when "Custom range" is selected (analytics.js unhides it) -->
+                <div id="customRange" class="history-controls" hidden>
+
+                    <div class="form-group">
+                        <label for="analyticsFrom">From</label>
+                        <input type="date" id="analyticsFrom">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="analyticsTo">To</label>
+                        <input type="date" id="analyticsTo">
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+                    <button type="button" id="resetRange">Reset filter</button>
+                </div>
+
+            </form>
+
+            <p id="analyticsRangeLabel" role="status" aria-live="polite">
+                Showing all recorded journeys.
+            </p>
+
+            <p id="analyticsMessage" role="status" aria-live="polite"></p>
+
+        </section>
+
+
+        <!-- EMPTY STATE (shown by analytics.js when there is no data to chart) -->
+        <section id="analyticsEmptyState" class="empty-state" hidden>
+
+            <h2>No journeys to analyse</h2>
+
+            <p>
+                There are no recorded commutes for this time period.
+                Record a journey or choose a wider date range to see your charts.
+            </p>
+
+            <a href="track.html" class="primary-link">Record a commute</a>
+
+        </section>
+
+
+        <!-- ANALYTICS SUMMARY -->
+        <section id="analyticsOverview">
+
+            <h2>Your Environmental Statistics</h2>
+
+            <div class="dashboard-cards">
+
+                <article class="card">
+                    <h3>Total Emissions</h3>
+                    <p id="analyticsEmissions">0 kg</p>
+                    <span>Total estimated CO₂ emissions</span>
+                </article>
+
+                <article class="card">
+                    <h3>Carbon Saved</h3>
+                    <p id="analyticsCarbonSaved">0 kg</p>
+                    <span>Estimated savings compared with a car-travel baseline</span>
+                </article>
+
+                <article class="card">
+                    <h3>Total Distance</h3>
+                    <p id="analyticsDistance">0 km</p>
+                    <span>Distance travelled</span>
+                </article>
+
+                <article class="card">
+                    <h3>Journeys</h3>
+                    <p id="analyticsCommutes">0</p>
+                    <span>Total recorded journeys</span>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- DAILY EMISSIONS -->
+        <section class="chart-section">
+
+            <h2>Daily CO₂ Emissions</h2>
+
+            <p>
+                Monitor how your estimated emissions change
+                from day to day. Days with no journeys are not shown.
+            </p>
+
+            <div class="chart-container">
+                <canvas id="dailyEmissionsChart"
+                    role="img"
+                    aria-label="Line chart showing daily carbon emissions">
+                    Your browser cannot display this chart.
+                </canvas>
+            </div>
+
+            <p id="dailyChartEmpty" class="chart-empty" hidden>
+                No data available for the daily chart.
+            </p>
+
+        </section>
+
+
+        <!-- TRANSPORT DISTRIBUTION -->
+        <section class="chart-section">
+
+            <h2>Emissions by Transport Mode</h2>
+
+            <p>
+                Compare the estimated emissions generated
+                by different transportation methods.
+                Walking and bicycle journeys produce zero emissions,
+                so they do not appear in this chart.
+            </p>
+
+            <div class="chart-container">
+                <canvas id="transportEmissionsChart"
+                    role="img"
+                    aria-label="Doughnut chart showing emissions by transport mode">
+                    Your browser cannot display this chart.
+                </canvas>
+            </div>
+
+            <p id="transportChartEmpty" class="chart-empty" hidden>
+                No emissions data available for the transport chart.
+            </p>
+
+        </section>
+
+
+        <!-- MONTHLY EMISSIONS -->
+        <section class="chart-section">
+
+            <h2>Monthly Emissions Comparison</h2>
+
+            <p>
+                Track your estimated carbon emissions
+                across different months.
+            </p>
+
+            <div class="chart-container">
+                <canvas id="monthlyEmissionsChart"
+                    role="img"
+                    aria-label="Bar chart showing monthly carbon emissions">
+                    Your browser cannot display this chart.
+                </canvas>
+            </div>
+
+            <p id="monthlyChartEmpty" class="chart-empty" hidden>
+                No data available for the monthly chart.
+            </p>
+
+        </section>
+
+
+        <!-- INFORMATION -->
+        <section class="sustainability-message">
+
+            <h2>Make Every Journey Count! 🌱</h2>
+
+            <p>
+                Use these analytics to identify opportunities
+                to adopt more sustainable transportation.
+            </p>
+
+            <a href="track.html">Record Another Commute →</a>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <p>
+            © 2026 Carbon Wallet.
+            Building a greener future together. 🌱
+        </p>
+
+        <!-- common.js fills this with the current data mode (browser storage or server) -->
+        <p id="storageNotice" class="data-notice"></p>
+
+    </footer>
+
+
+    <!-- SCRIPTS: Chart.js (pinned version) first, then common.js, then this page's script.
+         "defer" keeps them running in this order. -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js" defer></script>
+    <script src="js/common.js" defer></script>
+    <script src="js/analytics.js" defer></script>
+
+</body>
+
+</html>
