@@ -9,6 +9,7 @@ logged-in user's own commutes.
 import math
 import os
 import re
+import ssl
 from datetime import date, datetime, timedelta, timezone
 from functools import wraps
 
@@ -82,14 +83,26 @@ CORS(app, origins=[
 
 def get_db():
     """Opens a new connection to MySQL using the settings in .env"""
-    return pymysql.connect(
-        host=os.getenv("DB_HOST", "localhost"),
-        user=os.getenv("DB_USER"),
-        password=os.getenv("DB_PASSWORD"),
-        database=os.getenv("DB_NAME"),
-        charset="utf8mb4",
-        cursorclass=pymysql.cursors.DictCursor,  # rows come back as dictionaries
-    )
+    settings = {
+        "host": os.getenv("DB_HOST", "localhost"),
+        "port": int(os.getenv("DB_PORT", "3306")),
+        "user": os.getenv("DB_USER"),
+        "password": os.getenv("DB_PASSWORD"),
+        "database": os.getenv("DB_NAME"),
+        "charset": "utf8mb4",
+        "connect_timeout": 15,
+        "cursorclass": pymysql.cursors.DictCursor,  # rows come back as dictionaries
+    }
+
+    # Hosted databases: encrypt the connection. DB_SSL=require turns it on.
+    # (This encrypts the traffic but does not check the server's certificate.)
+    if os.getenv("DB_SSL", "").lower() == "require":
+        context = ssl.create_default_context()
+        context.check_hostname = False
+        context.verify_mode = ssl.CERT_NONE
+        settings["ssl"] = context
+
+    return pymysql.connect(**settings)
 
 
 def db_run(sql, params=(), fetch=None):
