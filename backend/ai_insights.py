@@ -14,6 +14,7 @@ The API key stays on the server (GEMINI_API_KEY in .env).
 import json
 import os
 import re
+import time
 from datetime import date, datetime, timedelta, timezone
 
 import requests
@@ -235,19 +236,24 @@ def get_ai_recommendations(rows, emission_factors, reward_points):
         },
     }
 
-    try:
-        response = requests.post(
-            GEMINI_URL.format(model=model),
-            headers={"x-goog-api-key": api_key, "Content-Type": "application/json"},
-            json=payload,
-            timeout=TIMEOUT_SECONDS,
-        )
-    except requests.Timeout:
-        raise AiInsightError("The AI took too long to answer. Please try again.", 504)
-    except requests.RequestException as error:
-        print("Could not reach Gemini:", type(error).__name__)
-        raise AiInsightError("Could not reach the AI service. Please try again.", 502)
+    response = None
+    for attempt in range(3):
+        try:
+            response = requests.post(
+                GEMINI_URL.format(model=model),
+                headers={"x-goog-api-key": api_key, "Content-Type": "application/json"},
+                json=payload,
+                timeout=TIMEOUT_SECONDS,
+            )
+        except requests.Timeout:
+            raise AiInsightError("The AI took too long to answer. Please try again.", 504)
+        except requests.RequestException as error:
+            print("Could not reach Gemini:", type(error).__name__)
+            raise AiInsightError("Could not reach the AI service. Please try again.", 502)
 
+        if response.status_code != 503 or attempt == 2:
+            break
+        time.sleep(2)
     if response.status_code != 200:
         _raise_for_http_error(response)
 
